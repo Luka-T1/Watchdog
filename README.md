@@ -1,8 +1,8 @@
-# self-healing-watchdog
+# Watchdog
 
 A cross-platform service watchdog for industrial and edge setups that health-checks your services, diagnoses failures from their logs, heals them with backoff and a restart budget, and writes an incident report.
 
-[![CI](https://github.com/Luka-T1/self-healing-watchdog/actions/workflows/ci.yml/badge.svg)](https://github.com/Luka-T1/self-healing-watchdog/actions/workflows/ci.yml)
+[![CI](https://github.com/Luka-T1/Watchdog/actions/workflows/ci.yml/badge.svg)](https://github.com/Luka-T1/Watchdog/actions/workflows/ci.yml)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-informational)
