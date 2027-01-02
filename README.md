@@ -27,7 +27,7 @@ $ watchdog run examples/demo.yaml --duration 30
 
 ![Incident timeline generated from the demo run](docs/assets/incident-timeline.svg)
 
-## Why this is interesting
+## Features
 
 - **Diagnosis, not just restarts.** Most supervisors blindly restart. This one reads the recent log lines and names a root-cause category (`oom`, `port-in-use`, `dependency-down`, `crash-loop`, `disk-full`, ...) so the incident report tells you *why*.
 - **Pluggable rules.** Diagnosis is a small regex rule engine. Add site-specific rules (a PLC timeout, a field-bus error) in YAML; they take priority over the built-ins.
@@ -131,6 +131,12 @@ t+5.18  recovered           healthy again (HTTP 200)
 
 The test suite (rules, backoff, restart budget, reports, CLI, MQTT payloads and an end-to-end heal of the demo service) runs with `pip install -e ".[dev]" && pytest`.
 
+## Limitations
+
+- Services are independent: a service is restarted even while something it depends on is down.
+- External services have no built-in log tail from journald or the Windows Event Log.
+- There is no metrics endpoint and no service packaging for systemd or Windows.
+
 ## References
 
 - Michael Nygard, *Release It!*: the circuit breaker and bulkhead stability patterns.
@@ -138,22 +144,6 @@ The test suite (rules, backoff, restart budget, reports, CLI, MQTT payloads and 
 - [Erlang/OTP supervisor restart intensity](https://www.erlang.org/doc/design_principles/sup_princ) (max restarts per time window, the model behind the restart budget)
 - [systemd `Restart=`, `StartLimitBurst=` and `StartLimitIntervalSec=`](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html)
 - [MQTT 3.1.1 specification](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/mqtt-v3.1.1.html)
-
-## Future ideas
-
-- Dependency graph between services (do not restart A while its dependency B is down).
-- Escalating remediation actions per category (clear a lock file, free a port, reboot a device).
-- Prometheus metrics endpoint and a small web view over the incident store.
-- Rotating log tail for external services via journald and the Windows Event Log.
-- Learned rules: suggest new regex rules from recurring `unknown` incidents.
-
-## Roadmap / Releases
-
-| Version | Status | Scope |
-|---|---|---|
-| v0.1.0 | released | HTTP/TCP/process checks, regex rule engine, exponential backoff, restart budget with circuit breaker, Markdown/JSON/SVG incident reports, `run`/`check`/`report` CLI, optional MQTT hook, flaky-service demo |
-| **v0.2.0** | released | Backoff jitter, per-category remediation actions, hot config reload |
-| v0.3.0 | planned | Service dependencies, Prometheus metrics, systemd and Windows service packaging |
 
 ## License
 
